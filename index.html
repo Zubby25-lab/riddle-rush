@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Riddle Rush</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#000000" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- 🎮 Mode Selection Menu -->
+  <div id="menu-screen">
+    <h1>🧠 Riddle Rush</h1>
+    <button onclick="startDailyMode()">Daily Riddle</button>
+    <button onclick="startClassicMode()">Classic Mode</button>
+  </div>
+
+  <!-- 🧩 Game Screen (hidden by default) -->
+  <div id="game-screen" style="display:none;">
+    <h2 id="game-mode-title"></h2>
+    <p id="level-indicator" style="font-weight: bold;"></p>
+    <p id="riddle-question">Loading riddle...</p>
+
+    <input type="text" id="user-answer" placeholder="Your answer..." />
+    <br />
+    <button onclick="submitAnswer()">Submit</button>
+    <button onclick="getHint()">Hint</button>
+
+    <p id="hint-box"></p>
+    <p id="timer">⏱️ Time Left: <span id="time-left">--</span></p>
+    <p id="result"></p>
+
+    <button onclick="goToMenu()">Back to Menu</button>
+  </div>
+
+  <!-- 🏆 Leaderboard (classic or daily) -->
+  <div id="leaderboard" style="display:none;">
+    <h2>🏆 Leaderboard</h2>
+    <ul id="leaderboard-list"></ul>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
